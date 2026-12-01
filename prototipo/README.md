@@ -9,3 +9,9 @@ Os anexos são selecionados e removidos nos detalhes. Nada é enviado ou salvo: 
 HTML, estilos e comportamento ficam separados em `index.html`, `assets/css/kanban.css` e `assets/js/kanban.js`.
 
 Verificados em Node: sintaxe, movimentação, restrição de executor, ciência coletiva e filtros combinados. Revisão visual e interação com anexos no navegador permanecem pendentes. Os nomes das etapas e a exigência de aprovação pelo checador devem ser validados pela equipe.
+
+## Revisão de 01/12/2026
+
+RN04 confirmada: checagem obrigatória apenas com checador indicado. O próprio checador aceita a indicação e avalia a entrega na etapa de checagem. Sem indicação, não se entra nessa etapa. Somente o destinatário original delega tarefas; o subdestinatário não repassa. Ciência exclusiva avança pelas confirmações individuais.
+
+Execute `node --test tests/regras.test.cjs`. O modelo mantém um destinatário original por demanda; os destinatários de ciência não são múltiplos responsáveis por providências. Reabertura, cancelamento e conclusão coletiva de providências permanecem pendentes. Exigência de resposta e invalidação da aprovação após edições continuam hipóteses do piloto.
