@@ -1,0 +1,9 @@
+{
+  "name": "gestao-demandas-ipem-prototipo",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/regras.test.cjs",
+    "test:interface": "node --test tests/interface.test.cjs"
+  },
+  "devDependencies": {"playwright": "1.62.1"}
+}

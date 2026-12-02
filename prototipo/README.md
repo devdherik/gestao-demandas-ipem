@@ -15,3 +15,9 @@ Verificados em Node: sintaxe, movimentação, restrição de executor, ciência 
 RN04 confirmada: checagem obrigatória apenas com checador indicado. O próprio checador aceita a indicação e avalia a entrega na etapa de checagem. Sem indicação, não se entra nessa etapa. Somente o destinatário original delega tarefas; o subdestinatário não repassa. Ciência exclusiva avança pelas confirmações individuais.
 
 Execute `node --test tests/regras.test.cjs`. O modelo mantém um destinatário original por demanda; os destinatários de ciência não são múltiplos responsáveis por providências. Reabertura, cancelamento e conclusão coletiva de providências permanecem pendentes. Exigência de resposta e invalidação da aprovação após edições continuam hipóteses do piloto.
+
+## Interface e testes
+
+As regras ficam em `assets/js/regras.js`; `kanban.js` cuida da interface. O HTML carrega os dois nessa ordem. A conclusão mostra o motivo do bloqueio; o aceite habilita a avaliação somente em checagem. O campo Quem acompanha o executor definido pelo destinatário original.
+
+Testes de regras: `npm test`. Para testar a interface: `npm install`, `npx playwright install chromium` e `npm run test:interface`. O teste cobre permissões, aceite, aprovação, conclusão, ciência coletiva e largura de tela de 390 px. Dados continuam temporários, sem armazenamento ou autenticação.

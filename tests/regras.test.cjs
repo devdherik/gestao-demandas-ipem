@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const r=require('../prototipo/assets/js/kanban.js');
+const r=require('../prototipo/assets/js/regras.js');
 const demand=()=>({...r.seed()[1],response:'Documento SEI',sent:'Envio SEI'});
 test('sem checador conclui apenas destinatário original, inclusive pelo Kanban',()=>{
  const d={...demand(),checker:''};assert.equal(r.closureError(d,'rafaela'),'');assert.ok(r.movementError(d,'flavia','Concluídas'));assert.ok(r.movementError(d,'rafaela','Em checagem'));
@@ -19,4 +19,17 @@ test('ciência individual, sem movimentação manual ou duplicação',()=>{
 });
 test('tarefas são opcionais; pendências existentes bloqueiam conclusão',()=>{
  const d={...demand(),checker:'',tasks:[]};assert.equal(r.closureError(d,'rafaela'),'');d.tasks.push({done:false});assert.ok(r.closureError(d,'rafaela'));
+});
+test('operações rejeitadas preservam os dados',()=>{
+ const d=demand();const before=structuredClone(d);
+ assert.ok(r.acceptCheck(d,'jaime','agora'));
+ assert.ok(r.reviewDelivery(d,'bruno','Aprovada'));
+ assert.ok(r.ackScience(d,'bruno','agora'));
+ assert.deepEqual(d,before);
+});
+test('demandas concluídas não reabrem nem aceitam novas indicações',()=>{
+ const d={...demand(),stage:'Concluídas'};
+ assert.ok(r.movementError(d,'rafaela','Em execução'));
+ assert.ok(r.acceptCheck(d,'bruno','agora'));
+ assert.equal(r.canChange(d,'rafaela'),false);
 });
